@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* บังคับให้ font-sans ของ Tailwind มาใช้ Krub */
+  --font-sans: var(--font-krub), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ไม้ตายสุดท้าย: บังคับ HTML และ Body โดยตรง */
+html,
+body {
+  font-family: var(--font-krub), ui-sans-serif, system-ui, sans-serif !important;
+}
+
+@keyframes highlight-new {
+  0% {
+    background-color: #e0e7ff;
+    transform: scale(0.98);
+  }
+
+  50% {
+    background-color: #eef2ff;
+    transform: scale(1.02);
+  }
+
+  100% {
+    background-color: white;
+    transform: scale(1);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-new-card {
+  animation: highlight-new 1.5s ease-out forwards;
 }
